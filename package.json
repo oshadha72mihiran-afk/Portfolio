@@ -1,16 +1,11 @@
 {
-  "name": "portfolio-cloudflare-pages",
-  "private": true,
+  "name": "oshadha-portfolio",
   "version": "1.0.0",
-  "description": "Static portfolio deployed to Cloudflare Pages",
+  "description": "Portfolio website of Oshadha Mihiran",
+  "author": "Oshadha Mihiran",
   "scripts": {
-    "build": "node scripts/build-static.mjs",
-    "dev": "npm run build && wrangler pages dev dist",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name portfolio",
-    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name portfolio --branch main",
-    "deploy:worker": "npm run build && wrangler deploy"
+    "dev": "python -m http.server 3000 || npx http-server -p 3000",
+    "build": "echo 'Static site - no build needed'"
   },
-  "devDependencies": {
-    "wrangler": "^4.24.3"
-  }
+  "private": true
 }
