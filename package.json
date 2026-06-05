@@ -4,9 +4,11 @@
   "version": "1.0.0",
   "description": "Static portfolio deployed to Cloudflare Pages",
   "scripts": {
-    "dev": "wrangler pages dev .",
-    "deploy": "wrangler pages deploy . --project-name portfolio",
-    "deploy:prod": "wrangler pages deploy . --project-name portfolio --branch main"
+    "build": "node scripts/build-static.mjs",
+    "dev": "npm run build && wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name portfolio",
+    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name portfolio --branch main",
+    "deploy:worker": "npm run build && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.24.3"
