@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-cloudflare-pages",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio deployed to Cloudflare Pages",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name portfolio",
+    "deploy:prod": "wrangler pages deploy . --project-name portfolio --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.24.3"
+  }
+}
